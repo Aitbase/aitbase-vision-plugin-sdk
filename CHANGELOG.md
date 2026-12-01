@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.17.0 — 2026-12-01
 
+Plugins can follow the voice assistant (device decision D45).
+
+- **`assistant.state`**: a running plugin receives `AITBASE_EVENT_DEVICE` with op `assistant.state` and text `{"state":"..."}` when the assistant changes state: `wake` (the wake word was heard), `listening`, `thinking`, `speaking` or `idle`. Never what was said. It starts no plugin, and a busy plugin gets only the latest state. No new API: any SDK since 0.10 receives it; this release documents it (`docs/plugin-protocol.md`, `docs/capabilities.md`, the template's `AGENTS.md`). Firmware before D45 never sends it.
 - Community plugins use the `community.*` namespace: `aitbase-plugin init`, `check`'s hints, the examples (`community.weather`, `community.prefs`) and the docs say `community.<name>` instead of `yourname.*` and `example.*`. Any id other than `aitbase.*` still works.
 
 ## 0.16.0 — 2026-11-07

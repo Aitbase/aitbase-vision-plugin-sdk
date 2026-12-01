@@ -77,7 +77,8 @@ typedef enum aitbase_event_kind {
     AITBASE_EVENT_KEY = 11,            /* a button was pressed on the plugin's screen; see key, gesture.
                                           Since SDK 0.8 */
     AITBASE_EVENT_DEVICE = 12,         /* an event this SDK has no kind for: op is "<cap>.<event>",
-                                          e.g. "schedule.due"; text is its data as a JSON object.
+                                          e.g. "schedule.due" or "assistant.state"; text is its
+                                          data as a JSON object, e.g. {"state":"listening"}.
                                           Since SDK 0.10 */
     AITBASE_EVENT_STREAM_STATE = 13,   /* the audio stream changed: detail is "paused", "resumed" or
                                           "stopped", and reason says why it stopped. Since SDK 0.10 */

@@ -105,6 +105,22 @@ The device never sends a message longer than the plugin's `rx_max`. A result tha
 |---|---|---|
 | `call` | The voice assistant calls one of the tools in the manifest's `assistant_tools`. Answer once with `tool.reply` within 5 s; a second reply, a late one or one to another call is `tool_unknown`. The C runtime delivers it as `AITBASE_EVENT_TOOL_CALL`. | `call` (a number), `tool`, `args` (an object, already checked against the declaration) |
 
+`cap` `assistant` (since SDK 0.17; every running plugin, community plugins included):
+
+| `event` | Meaning | `data` |
+|---|---|---|
+| `state` | The voice assistant's state changed. `wake`: the wake word was heard (the device chimes). `listening`: the microphone is open for the user. `thinking`: the user's words went to the assistant. `speaking`: the reply plays. `idle`: the conversation ended. Never what was said. It starts no plugin: only a plugin that is already running gets it, and a busy plugin gets only the latest state. The C runtime delivers it as `AITBASE_EVENT_DEVICE`. | `state` |
+
+For example, to react when someone wakes the assistant:
+
+```c
+case AITBASE_EVENT_DEVICE:
+    if (strcmp(ev->op, "assistant.state") == 0 && strstr(ev->text, "\"wake\"")) {
+        /* turn on a light through aitbase_http_request, point the camera with aitbase_motor_move, ... */
+    }
+    break;
+```
+
 A message is a reply if it has an `id`, and an event if it has an `event`. Clients must ignore events and fields they don't know, so newer devices can add them. Since SDK 0.10, the C runtime delivers events of capabilities other than `ui`, `audio` and `tool` as `AITBASE_EVENT_DEVICE`: `op` is `"<cap>.<event>"` and `text` is `data` as JSON.
 
 Since SDK 0.10, `aitbase_call()` sends a request and waits for its reply in the native runtime; messages that arrive meanwhile are delivered afterwards, in order. The WASM runtime returns `AITBASE_ERR_UNSUPPORTED`, because the [WASM host ABI](wasm-abi.md) has no blocking receive.
