@@ -25,6 +25,7 @@ Only what is listed here exists. Do not invent functions, widgets, colors, actio
   - audio streams: continuous 16-bit mono PCM (a radio, white noise), only while its screen is visible; the device's alarms, calls and voice assistant pause it;
   - alarms the device rings with the plugin's name (at most 4, 5 minutes apart);
   - an idle face (`"idle_face"` in `plugin.json`) and assistant tools (`"assistant_tools"`);
+  - the voice assistant's state while the plugin runs: `AITBASE_EVENT_DEVICE` with op `assistant.state` and text `{"state":"wake"}` (also `listening`, `thinking`, `speaking`, `idle`), never what was said. It doesn't start the plugin. Use it, for example, to turn on a light through HTTP when someone says the wake word;
   - the device's pan and tilt motors, also without a visible screen (`aitbase_motor_move`, `aitbase_motor_stop`, `aitbase_motor_status`);
   - photos with the camera, once the device's owner allows the plugin in the Device Console (`aitbase_camera_capture`, then send the photo by its id with `aitbase_http_request`'s `photo` fields; list `"camera"` in `requested_capabilities`). The device shows a notice for every photo.
   Microphone and MCP tools are planned but not available. Limits and every error code are in `sdk/docs/capabilities.md`.
